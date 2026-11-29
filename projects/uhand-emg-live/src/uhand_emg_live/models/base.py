@@ -47,6 +47,9 @@ class GestureModel:
     def calibration_start(self) -> None:
         pass
 
+    def calibration_mark(self, gesture: str) -> None:
+        """The calibration guide now asks for `gesture` (called at the start and at every change)."""
+
     def calibration_cancel(self) -> None:
         pass
 

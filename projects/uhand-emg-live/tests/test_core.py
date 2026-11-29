@@ -179,6 +179,41 @@ def test_cnn_calibration_changes_the_placement():
     assert ok and m.calibrated
 
 
+def test_rotation_model_finds_how_far_the_band_is_turned():
+    from uhand_emg_live.models.cnn_rotation import RotatedCNN, matrix
+    spec = next(s for s in SPECS if "회전정렬" in s.title)
+    plain = [s for s in SPECS if s.kind == "CNN" and "회전정렬" not in s.title]
+    assert plain and all(type(s.load()).__name__ == "StudioCNN" for s in plain[:1])   # listed once, by its own family
+    assert np.allclose(matrix(1.0) @ np.arange(8.0), np.roll(np.arange(8.0), 1))    # a whole pod is a channel shift
+    assert np.allclose((matrix(0.5) ** 2).sum(1), 1.0)                              # in between: power is kept
+    for turn in (0, 1, -2):
+        m = spec.load()
+        assert isinstance(m, RotatedCNN) and m.needs_calibration and not m.calibrated
+        # a signal whose channel power per gesture follows the model's own template, on a band turned by `turn` pods
+        rng = np.random.default_rng(turn + 5)
+        guide = ["rest"] + [g for k in m.rot_gestures for g in (k, "rest")]
+        m.calibration_start()
+        t0 = 100.0
+        for g in guide:
+            m.calibration_mark(g)
+            n = 1500
+            amp = np.exp(m.template[m.rot_gestures.index(g)] / 2) if g != "rest" else np.full(8, 0.3)
+            x = np.clip(np.rint(127 + rng.normal(0, 8, (n, 8)) * np.roll(amp, -turn)), 0, 255)
+            feed_in_frames(m, t0 + np.arange(n) / 500.0, x)
+            t0 += n / 500.0
+        ok, note = m.calibration_finish()
+        assert ok and m.calibrated and "회전" in note
+        assert abs(m.theta - turn) <= 0.15, (turn, m.theta, note)
+        assert m.corr > 0.9
+    # a calibration too short to tell the gestures apart still calibrates, without a turn
+    m = spec.load()
+    m.calibration_start()
+    m.calibration_mark("rest")
+    feed_in_frames(m, *signal(15.0))
+    ok, note = m.calibration_finish()
+    assert ok and m.calibrated and m.theta == 0.0 and "못 함" in note
+
+
 # ------------------------------------------------------------------ confirmed gesture
 def test_stabilizer_needs_a_run_of_confident_decisions():
     s = Stabilizer(0.6, 3)

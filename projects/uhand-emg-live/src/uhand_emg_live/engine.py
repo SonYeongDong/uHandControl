@@ -135,6 +135,7 @@ class Engine:
         self._n_rate, self._t_rate, self._rate, self._cost = 0, time.monotonic(), 0.0, 0.0
         self._calib: list[tuple[str, str, float]] | None = None       # (text, gesture, end time)
         self._calib_t0 = 0.0
+        self._calib_at = 0                   # which step of the guide the model was last told about
         self._calib_note = ""
         self._error, self._error_t = "", 0.0
         self._hold = False                   # the stop button: the robot stays parked until released
@@ -433,6 +434,8 @@ class Engine:
                 seq.append(("쉬세요", "rest", end))
             self._calib, self._calib_t0, self._calib_note = seq, t, ""
             m.calibration_start()
+            self._calib_at = 0
+            m.calibration_mark(seq[0][1])
             return True
 
     def cancel_calibration(self) -> None:
@@ -507,7 +510,12 @@ class Engine:
     def _calib_step(self) -> None:
         if self._calib is None:
             return
-        if time.monotonic() >= self._calib[-1][2]:
+        now = time.monotonic()
+        at = next((i for i, s in enumerate(self._calib) if now < s[2]), len(self._calib) - 1)
+        if at != self._calib_at:                     # the guide moved on: tell the model what is asked now
+            self._calib_at = at
+            self._model.calibration_mark(self._calib[at][1])
+        if now >= self._calib[-1][2]:
             ok, note = self._model.calibration_finish()
             self._calib = None
             self._calib_note = f"{note} ({time.strftime('%H:%M')})" if ok else note

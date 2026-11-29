@@ -69,6 +69,15 @@ class StudioCNN(GestureModel):
         return self.dec.placement.windows > 0
 
 
+def _plain(path: str) -> bool:
+    """Not a rotation-aligned model: those need their own calibration (cnn_rotation)."""
+    try:
+        with np.load(path) as d:
+            return "rot_template" not in d.files
+    except (OSError, ValueError):
+        return True
+
+
 def find(models_dir: str) -> list[ModelSpec]:
     return [ModelSpec(os.path.splitext(os.path.basename(p))[0], "CNN", p, lambda p=p: StudioCNN(p))
-            for p in sorted(glob.glob(os.path.join(models_dir, "*.npz")))]
+            for p in sorted(glob.glob(os.path.join(models_dir, "*.npz"))) if _plain(p)]
