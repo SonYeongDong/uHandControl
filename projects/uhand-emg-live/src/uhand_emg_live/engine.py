@@ -160,8 +160,9 @@ class Engine:
 
     def open_input(self, kind: str, value: str | None = None) -> None:
         """Start receiving: "serial" (value = port), "demo" (value = mode, default "hex"),
-        "replay" (value = session folder) or "remote" (value = 'host:port' of another PC's relayed
-        armband, default the one in the settings; ValueError when it is not an address)."""
+        "replay" (value = session folder) or "remote" (value = another PC's relayed armband:
+        'host:port' or a tunnel's hostname, default the one in the settings; ValueError when it is
+        not an address)."""
         if kind == "serial":
             self.link.open_serial(value)
         elif kind == "demo":
@@ -178,7 +179,7 @@ class Engine:
 
     @property
     def remote_address(self) -> str:
-        """'host:port' of the relayed armband, from the settings."""
+        """Where the relayed armband is ('host:port' or a tunnel's hostname), from the settings."""
         return str(self.cfg["sensor"].get("remote", "127.0.0.1:7700"))
 
     @property

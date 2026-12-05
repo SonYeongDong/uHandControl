@@ -56,6 +56,7 @@ EMG 암밴드(Sichiray EMG PRO, 8채널)의 손동작을 모델로 판정해 로
 .\.venv\Scripts\python.exe -m uhand_emg_live --replay <세션 폴더> --model 500그루
 .\.venv\Scripts\python.exe -m uhand_emg_live --port COM4 --model 조승준 --robot real --mode theater
 .\.venv\Scripts\python.exe -m uhand_emg_live --remote 127.0.0.1:7700 --model 조승준 --robot real
+.\.venv\Scripts\python.exe -m uhand_emg_live --remote emg.example.com --model 조승준 --robot real
 ```
 
 설정(`config.toml`), 모델(`models/`), 공연 파일(`sequences/`)은 이 폴더(`projects/uhand-emg-live`)에서 읽습니다. 다른 위치를 쓰려면 환경변수 `UHAND_EMG_HOME`에 그 폴더를 지정합니다.
@@ -74,17 +75,21 @@ EMG 암밴드(Sichiray EMG PRO, 8채널)의 손동작을 모델로 판정해 로
 
    실제 밴드를 중계할 때는 이 파일 하나와 Python, pyserial만 있으면 됩니다. 저장소가 없는 PC에는 이 파일만 복사해도 됩니다.
 2. **두 PC를 잇습니다.** 포트 하나만 이으면 되고, 방법은 아래 표에서 고릅니다.
-3. **받는 PC**의 1번 칸 입력에서 **원격 암밴드…**를 고르고 **연결**을 누른 뒤 주소를 넣습니다. 기본 주소는 `config.toml`의 `[sensor] remote`입니다.
+3. **받는 PC**의 1번 칸 입력에서 **원격 암밴드…**를 고르고 **연결**을 누른 뒤 주소를 넣습니다. 주소는 `주소:포트`이거나 Cloudflare 터널의 호스트 이름입니다. 기본 주소는 `config.toml`의 `[sensor] remote`입니다.
 
 | 잇는 방법 | 밴드가 있는 PC | 받는 PC | 받는 PC에 넣는 주소 |
 |---|---|---|---|
 | 같은 네트워크나 VPN(Tailscale 등) | `emg_relay.py --listen 0.0.0.0:7700` | 없음 | `<밴드 PC의 IP>:7700` |
 | SSH 터널 | `emg_relay.py` (SSH 서버가 켜져 있어야 함) | `ssh -N -L 7700:127.0.0.1:7700 <사용자>@<밴드 PC>` | `127.0.0.1:7700` |
-| Cloudflare Tunnel | `emg_relay.py`, 그리고 cloudflared로 `tcp://localhost:7700`을 호스트 이름에 연결 | `cloudflared access tcp --hostname <호스트 이름> --url 127.0.0.1:7700` | `127.0.0.1:7700` |
+| Cloudflare Tunnel | `emg_relay.py`, 그리고 cloudflared로 `tcp://localhost:7700`을 호스트 이름에 연결 | 없음 | `<호스트 이름>` (예: `emg.example.com`) |
+
+Cloudflare Tunnel은 TCP를 그 호스트 이름의 웹소켓에 실어 보냅니다. uHandEmgLive는 그 웹소켓에 직접 접속하므로 받는 PC에는 cloudflared가 필요 없습니다.
+보내는 쪽 중계가 꺼져 있는 동안에는 터널이 502로 답하는데, 받는 쪽은 이것을 끊긴 연결처럼 기다리므로 받는 PC를 먼저 켜 두어도 됩니다.
+받는 PC에서 포트로 받아야 할 때(다른 프로그램, 가상 COM 포트)는 `cloudflared access tcp --hostname <호스트 이름> --url 127.0.0.1:7700`을 켜고 `127.0.0.1:7700`을 씁니다.
 
 알아 둘 점:
 
-- **보안:** 중계 프로그램은 보내기만 하고 받는 쪽이 보낸 것은 읽지 않습니다. 비밀번호와 암호화는 없습니다. 그래서 기본값은 그 PC 안에서만 접속되는 `127.0.0.1`이고, `--listen 0.0.0.0`은 믿을 수 있는 네트워크에서만 씁니다.
+- **보안:** 중계 프로그램은 보내기만 하고 받는 쪽이 보낸 것은 읽지 않습니다. 비밀번호와 암호화는 없습니다. 그래서 기본값은 그 PC 안에서만 접속되는 `127.0.0.1`이고, `--listen 0.0.0.0`은 믿을 수 있는 네트워크에서만 씁니다. 터널의 호스트 이름도 아는 사람은 누구나 받을 수 있으므로, 막으려면 Cloudflare Access 정책을 겁니다(그때는 받는 쪽이 `cloudflared access tcp`로 로그인해야 합니다).
 - **끊겼을 때:** 0.5초 동안 수신이 없으면 "신호가 끊겼습니다"가 뜨고 로봇은 준비 자세로 돌아갑니다. 연결은 1초마다 스스로 다시 시도하므로 터널이 돌아오면 이어집니다.
 - **지연:** 샘플 시각은 밴드의 시계로 매기므로 네트워크가 들쭉날쭉해도 판정은 달라지지 않습니다. 로봇의 반응만 네트워크 지연만큼 늦어집니다.
 - **여러 곳에서 받기:** 중계 하나에 여러 PC가 동시에 접속할 수 있습니다. 밴드가 있는 PC도 `127.0.0.1:7700`으로 접속하면 같은 신호를 화면으로 볼 수 있습니다.
@@ -246,7 +251,7 @@ tools/emg_relay.py   밴드가 있는 PC에서 실행: 밴드의 바이트를 �
 
 ## 개발자 테스트
 
-이 프로젝트의 테스트는 pytest로 실행합니다(약 50초, 52개). 저장소 최상위에서 실행합니다.
+이 프로젝트의 테스트는 pytest로 실행합니다(약 60초, 55개). 저장소 최상위에서 실행합니다.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install pytest
@@ -258,7 +263,7 @@ tools/emg_relay.py   밴드가 있는 PC에서 실행: 밴드의 바이트를 �
 
 ## 확인한 것과 확인하지 못한 것 (2026-12-05)
 
-- **확인:** 테스트 52개(Python 3.13), 녹화 세션 재생으로 전 과정, 가짜 로봇 서버로 전송·재접속과 인형극의 손동작·LED·부저 명령, 실행기에서의 설치와 실행(Windows), 원격 암밴드는 같은 PC 안에서 중계 → 수신 → 판정과 끊긴 뒤 재연결.
+- **확인:** 테스트 55개(Python 3.13), 녹화 세션 재생으로 전 과정, 가짜 로봇 서버로 전송·재접속과 인형극의 손동작·LED·부저 명령, 실행기에서의 설치와 실행(Windows), 원격 암밴드는 같은 PC 안에서 중계 → 수신 → 판정과 끊긴 뒤 재연결, 그리고 실제 Cloudflare Tunnel을 거쳐 녹화 신호를 받아 판정(보내기와 받기 모두 한 PC).
 - **미확인:** 실제 암밴드 연결, 실물 로봇손, macOS에서의 실행, 원격 암밴드를 실제로 두 PC 사이에서(터널 포함) 쓰는 것과 실제 밴드를 중계하는 것.
 - **임시값:** 손목 동작 4개의 자세와 엄지의 굽힘 방향(2200 = 굽힘)은 실물을 보며 `config.toml`의 `[poses]`에서 맞춰야 합니다.
 

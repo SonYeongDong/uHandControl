@@ -478,6 +478,136 @@ def test_remote_input_refuses_what_is_not_an_address_and_reports_an_unreachable_
         link.close()
 
 
+class FakeTunnel:
+    """What a Cloudflare Tunnel hostname does for a published TCP service, without TLS: a
+    WebSocket whose binary messages are the armband's bytes. `answers` are the HTTP status
+    lines given to the connections in turn (the last one repeats); only 101 goes on to send."""
+
+    def __init__(self, answers=("101 Switching Protocols",)) -> None:
+        import socket
+        import threading
+        from uhand_emg_live.sensor.demo import DemoSource
+        self.answers = list(answers)
+        self.band = DemoSource("hex")
+        self.pongs: list[bytes] = []
+        self.requests: list[str] = []
+        self._server = socket.create_server(("127.0.0.1", 0))
+        self._server.settimeout(0.2)
+        self.address = "ws://127.0.0.1:%d" % self._server.getsockname()[1]
+        self._stop = threading.Event()
+        self._thread = threading.Thread(target=self._run, daemon=True)
+        self._thread.start()
+
+    @staticmethod
+    def frame(op: int, body: bytes) -> bytes:
+        n = len(body)
+        size = bytes([n]) if n < 126 else b"\x7e" + n.to_bytes(2, "big")
+        return bytes([0x80 | op]) + size + body
+
+    def _run(self) -> None:
+        import base64
+        import hashlib
+        while not self._stop.is_set():
+            try:
+                sock, _ = self._server.accept()
+            except OSError:
+                continue
+            with sock:
+                sock.settimeout(2)
+                head = b""
+                while b"\r\n\r\n" not in head:
+                    head += sock.recv(4096)
+                self.requests.append(head.decode())
+                answer = self.answers.pop(0) if len(self.answers) > 1 else self.answers[0]
+                if not answer.startswith("101"):
+                    sock.sendall(f"HTTP/1.1 {answer}\r\nContent-Length: 0\r\n\r\n".encode())
+                    continue
+                key = next(ln.split(":", 1)[1].strip() for ln in head.decode().split("\r\n")
+                           if ln.lower().startswith("sec-websocket-key"))
+                accept = base64.b64encode(hashlib.sha1((key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").encode()).digest())
+                sock.sendall(b"HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
+                             b"Sec-WebSocket-Accept: " + accept + b"\r\n\r\n")
+                sock.sendall(self.frame(9, b"alive?"))                   # a ping: the client must answer
+                self.band.open()
+                pending, sent = b"", 0
+                while not self._stop.is_set():
+                    pending += self.band.read()
+                    if len(pending) >= 300:                              # messages need not line up with band frames
+                        cut = 130 if sent % 2 else len(pending)          # short (7-bit length) and long (16-bit)
+                        out = self.frame(2, pending[:cut])
+                        try:
+                            sock.sendall(out[:50])                       # nor do TCP chunks with messages
+                            sock.sendall(out[50:])
+                        except OSError:
+                            break
+                        pending, sent = pending[cut:], sent + 1
+                    try:
+                        sock.settimeout(0.001)
+                        got = sock.recv(4096)
+                        if got and got[0] & 0x0F == 0xA and got[1] & 0x80:      # a masked pong
+                            mask, body = got[2:6], got[6:6 + (got[1] & 0x7F)]
+                            self.pongs.append(bytes(b ^ mask[i % 4] for i, b in enumerate(body)))
+                    except OSError:
+                        pass
+
+    def close(self) -> None:
+        self._stop.set()
+        self._thread.join(timeout=3)
+        self._server.close()
+
+
+def test_remote_input_reads_a_tunnel_hostname_without_any_other_program():
+    tunnel = FakeTunnel()
+    link = Link()
+    try:
+        link.open_remote(tunnel.address)
+        assert wait_for(lambda: link.mode == "hex" and link.emg.total > 1000, 8), link.snapshot()
+        s = link.snapshot()
+        assert s.state is LinkState.CONNECTED and s.source.startswith("원격 127.0.0.1")
+        assert s.lost_frames == 0 and s.resync_bytes == 0             # the messages put back together are the band's bytes
+        assert "Upgrade: websocket" in tunnel.requests[0] and "Sec-WebSocket-Version: 13" in tunnel.requests[0]
+        assert wait_for(lambda: tunnel.pongs == [b"alive?"], 3)       # the tunnel's ping was answered, masked
+    finally:
+        link.close()
+        tunnel.close()
+
+
+def test_remote_input_waits_for_a_tunnel_whose_relay_is_off_and_refuses_what_is_no_tunnel():
+    tunnel = FakeTunnel(["502 Bad Gateway", "502 Bad Gateway", "101 Switching Protocols"])
+    link = Link()
+    try:
+        link.open_remote(tunnel.address)                             # the receiving PC was started first
+        time.sleep(0.5)
+        assert link.state is LinkState.CONNECTED and link.emg.total == 0
+        assert wait_for(lambda: link.emg.total > 500, 8), link.snapshot()      # the relay came on: no button needed
+    finally:
+        link.close()
+        tunnel.close()
+    page = FakeTunnel(["200 OK"])                                    # an ordinary web site
+    try:
+        link.open_remote(page.address)
+        assert wait_for(lambda: link.state is LinkState.ERROR, 6)
+        assert "터널이 아닙니다" in link.error
+    finally:
+        link.close()
+        page.close()
+
+
+def test_remote_address_is_read_as_a_port_or_a_tunnel():
+    from uhand_emg_live.sensor.sources import TcpSource, TunnelSource, remote_source
+    port = remote_source(" 127.0.0.1:7700 ")
+    assert type(port) is TcpSource and (port.host, port.port) == ("127.0.0.1", 7700)
+    for text in ("emg.example.com", "wss://emg.example.com", "https://emg.example.com/"):
+        t = remote_source(text)
+        assert type(t) is TunnelSource and (t.host, t.port, t.tls, t.path) == ("emg.example.com", 443, True, "/")
+        assert t.name == "원격 emg.example.com"
+    plain = remote_source("ws://127.0.0.1:8765/band")
+    assert (plain.host, plain.port, plain.tls, plain.path) == ("127.0.0.1", 8765, False, "/band")
+    for bad in ("ftp://emg.example.com", "wss://", "emg example.com", "10.0.0.5"):
+        with pytest.raises(ValueError):
+            remote_source(bad)
+
+
 def test_relay_serves_every_client_and_does_not_wait_for_a_stuck_one():
     import socket
     import threading

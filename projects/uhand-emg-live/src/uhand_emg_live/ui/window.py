@@ -186,7 +186,7 @@ class MainWindow(QMainWindow):
         """Receive the armband another PC relays (tools/emg_relay.py); without an address, ask."""
         if not address:
             address, ok = QInputDialog.getText(
-                self, "원격 암밴드", "상대 PC 중계 프로그램의 주소 (주소:포트)\n터널을 쓰면 터널의 이 PC 쪽 끝입니다.",
+                self, "원격 암밴드", "암밴드를 중계하는 곳의 주소\n터널 이름 (예: emg.example.com) 또는 주소:포트 (예: 127.0.0.1:7700)",
                 text=self.remote_address)
             if not ok or not address.strip():
                 return
