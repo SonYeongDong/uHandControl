@@ -19,7 +19,7 @@ from .demo import DemoSource
 from .replay import ReplaySource
 from .parsers import AsciiParser, HexParser
 from .protocol import CH, LinkState
-from .sources import ByteSource, SerialSource, SourceError, TcpSource, remote_source
+from .sources import ByteSource, SerialSource, SourceError
 from .stats import LinkSnapshot, LinkStats
 
 BUFFER_S = 60
@@ -69,15 +69,6 @@ class Link:
     def open_replay(self, folder: str) -> None:
         """Play a recorded session (its received bytes, at their original pace)."""
         self.open(ReplaySource(folder))
-
-    def open_remote(self, address: str) -> None:
-        """Another PC's armband: 'host:port' of its relay, or the hostname of a Cloudflare Tunnel
-        to it (ValueError when it is neither)."""
-        self.open(remote_source(address))
-
-    @property
-    def is_remote(self) -> bool:
-        return isinstance(self._source, TcpSource)
 
     @property
     def replay(self) -> ReplaySource | None:

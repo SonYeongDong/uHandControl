@@ -159,28 +159,19 @@ class Engine:
     # the engine's parts (link, sender, sim, scenes, poses).
 
     def open_input(self, kind: str, value: str | None = None) -> None:
-        """Start receiving: "serial" (value = port), "demo" (value = mode, default "hex"),
-        "replay" (value = session folder) or "remote" (value = another PC's relayed armband:
-        'host:port' or a tunnel's hostname, default the one in the settings; ValueError when it is
-        not an address)."""
+        """Start receiving: "serial" (value = port), "demo" (value = mode, default "hex") or
+        "replay" (value = session folder)."""
         if kind == "serial":
             self.link.open_serial(value)
         elif kind == "demo":
             self.link.open_demo(value or "hex")
         elif kind == "replay":
             self.link.open_replay(value)
-        elif kind == "remote":
-            self.link.open_remote(value or self.remote_address)
         else:
             raise ValueError(f"모르는 입력 종류입니다: {kind}")
 
     def close_input(self) -> None:
         self.link.close()
-
-    @property
-    def remote_address(self) -> str:
-        """Where the relayed armband is ('host:port' or a tunnel's hostname), from the settings."""
-        return str(self.cfg["sensor"].get("remote", "127.0.0.1:7700"))
 
     @property
     def input_open(self) -> bool:
@@ -474,8 +465,7 @@ class Engine:
     def _check_health(self) -> None:
         rp = self.link.replay
         h = self.health_monitor.check(self.link.snapshot(), self.link.emg.last(500),
-                                      replay_finished=bool(rp is not None and rp.finished),
-                                      remote=self.link.is_remote)
+                                      replay_finished=bool(rp is not None and rp.finished))
         with self._lock:
             self._health = h
 

@@ -64,9 +64,8 @@ class HealthMonitor:
     _active_at: list = field(default_factory=lambda: [None] * 8)       # per channel: last time it was lively
 
     def check(self, snap: LinkSnapshot, recent: np.ndarray, replay_finished: bool = False,
-              now: float | None = None, remote: bool = False) -> Health:
-        """recent: the last second or so of raw samples (n, 8), as received.
-        remote: the band is on another PC (sensor.sources.TcpSource), so that is where to look."""
+              now: float | None = None) -> Health:
+        """recent: the last second or so of raw samples (n, 8), as received."""
         now = time.monotonic() if now is None else now
         issues: list[Issue] = []
         channels = [CH_OK] * 8
@@ -80,15 +79,12 @@ class HealthMonitor:
         elif replay_finished:
             issues.append(Issue("error", "녹화 재생이 끝났습니다"))
         elif snap.idle is None:
-            if snap.uptime > 2.0 and remote:
-                issues.append(Issue("error", "신호가 들어오지 않습니다. 상대 PC의 중계 프로그램과 터널, 밴드 전원을 확인하세요"))
-            elif snap.uptime > 2.0:
+            if snap.uptime > 2.0:
                 issues.append(Issue("error", "신호가 들어오지 않습니다. 밴드 전원과 USB 수신기를 확인하세요"))
             else:
                 issues.append(Issue("error", "신호를 기다리는 중입니다"))
         elif snap.idle > self.stall_s:
-            issues.append(Issue("error", f"신호가 끊겼습니다 ({snap.idle:.1f}초째 수신 없음)"
-                                + (". 터널과 상대 PC를 확인하세요. 연결은 자동으로 다시 시도합니다" if remote else "")))
+            issues.append(Issue("error", f"신호가 끊겼습니다 ({snap.idle:.1f}초째 수신 없음)"))
         elif snap.mode is None:
             issues.append(Issue("error", "신호 형식을 확인하는 중입니다"))
         elif snap.mode != "hex":
