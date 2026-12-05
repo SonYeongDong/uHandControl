@@ -22,19 +22,17 @@ WINDOWS = sys.platform == "win32"
 MACOS = sys.platform == "darwin"
 PYTHON = ENV / "Scripts" / "python.exe" if WINDOWS else ENV / "bin" / "python"
 GUI_PYTHON = PYTHON.with_name("pythonw.exe") if WINDOWS else PYTHON
-READY = ENV / f".uhand-{VERSION}-{sys.platform}-desktop10-ready"
+READY = ENV / f".uhand-{VERSION}-{sys.platform}-desktop11-ready"
 LOG = ROOT / "build" / "launcher.log"
 PACKAGES = (
     "shared/uhand-server-lifecycle", "shared/uhand-about", "shared/uhand-model",
     "projects/uhand-client-module", "projects/uhand-motion-creator", "projects/uhand-virtual-server",
+    "projects/uhand-emg-live",
 )
 if sys.platform == "darwin":
     PACKAGES += ("shared/uhand-desktop-audio",)
-APPS = {"uHandVirtualServer": "uhand_virtual_server", "uHandMotionCreator": "uhand_motion_creator"}
-if WINDOWS:
-    # uHandEmgLive is verified on Windows only; elsewhere it is neither installed nor offered.
-    PACKAGES += ("projects/uhand-emg-live",)
-    APPS["uHandEmgLive"] = "uhand_emg_live"
+APPS = {"uHandVirtualServer": "uhand_virtual_server", "uHandMotionCreator": "uhand_motion_creator",
+        "uHandEmgLive": "uhand_emg_live"}
 
 
 def install_python():
@@ -80,9 +78,7 @@ def prepare():
             subprocess.run([install_python(), "-m", "pip", "install", "--disable-pip-version-check",
                             "--constraint", str(ROOT / "requirements-runtime.lock"),
                             *PACKAGES], cwd=build_root, check=True)
-        imports = "import uhand_motion_creator.ui, uhand_virtual_server.ui"
-        if "uHandEmgLive" in APPS:
-            imports += ", uhand_emg_live.ui.window"
+        imports = "import uhand_motion_creator.ui, uhand_virtual_server.ui, uhand_emg_live.ui.window"
         if sys.platform == "darwin":
             imports += ", uhand_desktop_audio, pygame.mixer"
         subprocess.run([str(PYTHON), "-c", imports], cwd=ROOT, check=True)
@@ -383,7 +379,7 @@ def main():
     if sys.platform == "darwin":
         import platform
         if int(platform.mac_ver()[0].split(".")[0]) < 14:
-            messagebox.showerror("uHandControlLauncher", "두 GUI를 실행하려면 macOS 14 이상이 필요합니다.")
+            messagebox.showerror("uHandControlLauncher", "프로그램을 실행하려면 macOS 14 이상이 필요합니다.")
             window.destroy()
             return
     scale = font.nametofont("TkDefaultFont").metrics("linespace") / 18
@@ -500,8 +496,6 @@ def main():
         ("uHandVirtualServer", "가상 로봇손 제어 테스트", "#cc3344", "#fff1f3"),
         ("uHandEmgLive", "근전도 손동작으로 로봇손 움직이기", "#12936b", "#eafaf3"),
     ):
-        if name not in APPS:
-            continue
         card = LaunchCard(pane, name, subtitle, accent, tint,
                           lambda label=name: start(label), max(1, scale), family)
         card.pack(fill="x", pady=(0, size(6)))
