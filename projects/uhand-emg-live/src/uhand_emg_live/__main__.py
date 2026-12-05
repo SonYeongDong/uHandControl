@@ -4,6 +4,7 @@
     python -m uhand_emg_live --demo --model 500그루          # no devices: synthetic signal, on-screen robot only
     python -m uhand_emg_live --replay <session folder> --model random_forest
     python -m uhand_emg_live --port COM4 --model 조승준 --robot real
+    python -m uhand_emg_live --remote 127.0.0.1:7700 --model 조승준   # another PC's armband (tools/emg_relay.py)
     python -m uhand_emg_live --port COM4 --model 조승준 --robot real --mode theater     # puppet show
 """
 from __future__ import annotations
@@ -19,6 +20,7 @@ def main(argv=None) -> int:
     src.add_argument("--port", help="armband serial port, e.g. COM4 (default: the CH340 dongle if one is found)")
     src.add_argument("--replay", metavar="FOLDER", help="play a recorded studio session instead of the armband")
     src.add_argument("--demo", action="store_true", help="synthetic signal, no armband")
+    src.add_argument("--remote", metavar="HOST:PORT", help="another PC's armband, relayed by tools/emg_relay.py")
     ap.add_argument("--model", help="model to load: any part of its name in the list")
     ap.add_argument("--robot", choices=["off", "virtual", "real"], default="off",
                     help="where to send poses (default off: on-screen simulation only)")
@@ -64,6 +66,8 @@ def main(argv=None) -> int:
         win.select_input("demo")
     elif a.replay:
         win.select_input("replay", os.path.abspath(a.replay))
+    elif a.remote:
+        win.select_input("remote", a.remote)
     else:
         port = a.port or (cfg["sensor"]["port"] if cfg["sensor"]["port"] != "auto" else None)
         if port is None:

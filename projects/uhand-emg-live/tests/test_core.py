@@ -408,6 +408,145 @@ def test_sender_reports_an_unreachable_robot():
         s.close()
 
 
+# ------------------------------------------------------------------ another PC's armband
+def load_relay():
+    """tools/emg_relay.py, the program that runs on the PC with the band."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("emg_relay", os.path.join(ROOT, "tools", "emg_relay.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+class RelayedBand:
+    """The synthetic armband behind a relay on this PC, as the other PC would run it."""
+
+    def __init__(self, port: int = 0) -> None:
+        import threading
+        from uhand_emg_live.sensor.demo import DemoSource
+        mod = load_relay()
+        self.said: list[str] = []
+        self.relay = mod.Relay("127.0.0.1", port, report=self.said.append)
+        self.address = f"127.0.0.1:{self.relay.port}"
+        self._stop = threading.Event()
+        self._thread = threading.Thread(target=mod.pump, daemon=True,
+                                        args=(DemoSource("hex"), self.relay, self._stop, self.said.append))
+        self._thread.start()
+
+    def close(self) -> None:
+        self._stop.set()
+        self._thread.join(timeout=3)
+        self.relay.close()
+
+
+def test_remote_input_receives_a_relayed_band_and_connects_again_after_a_drop():
+    band = RelayedBand()
+    link = Link()
+    try:
+        link.open_remote(band.address)
+        assert wait_for(lambda: link.mode == "hex" and link.emg.total > 500, 6), link.snapshot()
+        s = link.snapshot()
+        assert s.state is LinkState.CONNECTED and s.source == "원격 " + band.address
+        assert s.lost_frames == 0 and s.resync_bytes == 0             # the bytes arrive as the band sent them
+        t = link.tsamp.last(400)[:, 0]
+        step = np.diff(t)                                            # device timing, not the arrival of TCP chunks:
+        assert np.mean(np.abs(step - 0.002) < 1e-5) > 0.98 and np.abs(step - 0.002).max() < 1e-3    # as with a local band
+        port = band.relay.port
+        band.close()                                                 # the tunnel drops
+        assert wait_for(lambda: (link.snapshot().idle or 0) > 0.6, 4)
+        assert link.snapshot().state is LinkState.CONNECTED          # still trying, by itself
+        seen = link.emg.total
+        band = RelayedBand(port)                                     # and comes back
+        assert wait_for(lambda: link.emg.total > seen + 500, 8), link.snapshot()
+        assert link._source.reconnects >= 1
+    finally:
+        link.close()
+        band.close()
+
+
+def test_remote_input_refuses_what_is_not_an_address_and_reports_an_unreachable_one():
+    link = Link()
+    for bad in ("", "relay", "127.0.0.1", "127.0.0.1:port", "127.0.0.1:0", ":7700"):
+        with pytest.raises(ValueError, match="주소:포트"):
+            link.open_remote(bad)
+    assert link.state is LinkState.DISCONNECTED
+    try:
+        link.open_remote("127.0.0.1:1")                              # nothing listens there
+        assert wait_for(lambda: link.state is LinkState.ERROR, 8)
+        assert "중계 프로그램" in link.error and "127.0.0.1:1" in link.error
+    finally:
+        link.close()
+
+
+def test_relay_serves_every_client_and_does_not_wait_for_a_stuck_one():
+    import socket
+    import threading
+    said: list[str] = []
+    relay = load_relay().Relay("127.0.0.1", 0, report=said.append)
+    got = [bytearray(), bytearray()]
+
+    def reader(sock, into):
+        while True:
+            try:
+                data = sock.recv(65536)
+            except OSError:
+                return
+            if not data:
+                return
+            into += data
+
+    socks = [socket.create_connection(("127.0.0.1", relay.port)) for _ in range(3)]    # the third never reads
+    try:
+        for sock, into in zip(socks, got):
+            threading.Thread(target=reader, args=(sock, into), daemon=True).start()
+        assert wait_for(lambda: relay.clients == 3, 3)
+        sent = bytearray()
+        t0 = time.monotonic()
+        for i in range(600):                                         # about 600 kB: far more than a stuck client holds
+            chunk = i.to_bytes(4, "big") * 245
+            relay.publish(chunk)
+            sent += chunk
+            while len(sent) - min(len(g) for g in got) > 4096:       # the two readers keep up, as a live client does
+                assert time.monotonic() - t0 < 20, "a reading client stopped receiving"
+                time.sleep(0.0005)
+        assert wait_for(lambda: all(len(g) == len(sent) for g in got), 3)
+        assert all(bytes(g) == bytes(sent) for g in got)             # unchanged and complete, to both
+        socks[2].setblocking(False)
+        late = bytearray()
+        try:
+            while True:
+                data = socks[2].recv(65536)
+                if not data:
+                    break
+                late += data
+        except BlockingIOError:
+            pass
+        assert len(late) < len(sent) / 2                             # the stuck one was skipped ahead, not queued for
+    finally:
+        for sock in socks:
+            sock.close()
+        relay.close()
+
+
+def test_engine_names_the_other_pc_when_a_remote_band_is_silent():
+    import socket
+    mon = HealthMonitor(**CFG["health"])
+    h = mon.check(snap(source="원격 127.0.0.1:7700", idle=None, uptime=3.0), signal(1.0)[1], remote=True)
+    assert not h.ok and "중계 프로그램" in h.issues[0].text
+    h = mon.check(snap(idle=2.0), signal(1.0)[1], remote=True)
+    assert not h.ok and "터널" in h.issues[0].text
+    quiet = socket.create_server(("127.0.0.1", 0))                   # a tunnel end with no band behind it
+    eng = Engine(copy.deepcopy(CFG))
+    eng.start()
+    try:
+        eng.open_input("remote", "127.0.0.1:%d" % quiet.getsockname()[1])
+        assert wait_for(lambda: any("중계 프로그램" in i.text for i in eng.state().health.issues), 6)
+        assert eng.state().parked
+    finally:
+        eng.close()
+        quiet.close()
+
+
 # ------------------------------------------------------------------ the whole pipeline
 def test_engine_parks_until_signal_then_follows_and_parks_again():
     link = Link()

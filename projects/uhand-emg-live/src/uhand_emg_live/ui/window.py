@@ -16,8 +16,8 @@ import numpy as np
 import pyqtgraph as pg
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QFontMetrics, QIcon
-from PySide6.QtWidgets import (QApplication, QComboBox, QFileDialog, QFrame, QGridLayout, QHBoxLayout, QLabel,
-                               QMainWindow, QProgressBar, QPushButton, QScrollArea, QSlider, QStackedWidget,
+from PySide6.QtWidgets import (QApplication, QComboBox, QFileDialog, QFrame, QGridLayout, QHBoxLayout, QInputDialog,
+                               QLabel, QMainWindow, QProgressBar, QPushButton, QScrollArea, QSlider, QStackedWidget,
                                QToolButton, QVBoxLayout, QWidget)
 
 from uhand_about import add_about_action, product_logo
@@ -62,7 +62,8 @@ class MainWindow(QMainWindow):
         self.view: QWidget | None = None
         self.views: dict[str, QWidget] = {}
         # Status-line notes by where they come from, so one source never erases another's.
-        self.notes = {"start": "; ".join(problems or []), "model": "", "scene": "", "file": ""}
+        self.notes = {"start": "; ".join(problems or []), "input": "", "model": "", "scene": "", "file": ""}
+        self.remote_address = engine.remote_address        # the relayed armband last connected to
         self.scene_rows: dict[str, tuple[Lamp, QLabel, QComboBox]] = {}
 
         self.setWindowIcon(QIcon(str(Path(__file__).parent.with_name("uHandEmgLive.ico"))))
@@ -149,6 +150,7 @@ class MainWindow(QMainWindow):
             dongles, ports = set(), []
         for dev, desc in sorted(ports, key=lambda p: p[0] not in dongles):
             self.inputs.addItem(f"암밴드 {dev}" + (" (수신기)" if dev in dongles else f" · {desc[:24]}"), ("serial", dev))
+        self.inputs.addItem("원격 암밴드…", ("remote", None))
         self.inputs.addItem("녹화 세션 재생…", ("replay", None))
         self.inputs.addItem("데모 신호 (장치 없음)", ("demo", None))
         self.inputs.setCurrentIndex(max(0, self._find_input(cur)))
@@ -161,6 +163,9 @@ class MainWindow(QMainWindow):
         """Pick an input as if chosen from the list and connect (used by the command line)."""
         if kind == "replay":
             self._open_replay(value)
+            return
+        if kind == "remote":
+            self._open_remote(value)
             return
         i = self._find_input((kind, value))
         if i < 0:
@@ -177,6 +182,24 @@ class MainWindow(QMainWindow):
         self.engine.open_input("replay", folder)
         self.inputs.setCurrentIndex(self._find_input(("replay", None)))
 
+    def _open_remote(self, address: str | None) -> None:
+        """Receive the armband another PC relays (tools/emg_relay.py); without an address, ask."""
+        if not address:
+            address, ok = QInputDialog.getText(
+                self, "원격 암밴드", "상대 PC 중계 프로그램의 주소 (주소:포트)\n터널을 쓰면 터널의 이 PC 쪽 끝입니다.",
+                text=self.remote_address)
+            if not ok or not address.strip():
+                return
+        address = address.strip()
+        try:
+            self.engine.open_input("remote", address)
+        except ValueError as e:
+            self.notes["input"] = str(e)
+            return
+        self.notes["input"] = ""
+        self.remote_address = address
+        self.inputs.setCurrentIndex(self._find_input(("remote", None)))
+
     def _toggle_link(self, checked: bool = False, force_open: bool = False) -> None:
         if not force_open and self.engine.input_open:
             self.engine.close_input()
@@ -184,6 +207,8 @@ class MainWindow(QMainWindow):
         kind, value = self.inputs.currentData()
         if kind == "replay":
             self._open_replay(None)                  # asks for the session folder
+        elif kind == "remote":
+            self._open_remote(None)                  # asks for the address
         else:
             self.engine.open_input(kind, value)
 

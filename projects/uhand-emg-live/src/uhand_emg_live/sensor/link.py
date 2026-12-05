@@ -19,7 +19,7 @@ from .demo import DemoSource
 from .replay import ReplaySource
 from .parsers import AsciiParser, HexParser
 from .protocol import CH, LinkState
-from .sources import ByteSource, SerialSource, SourceError
+from .sources import ByteSource, SerialSource, SourceError, TcpSource
 from .stats import LinkSnapshot, LinkStats
 
 BUFFER_S = 60
@@ -69,6 +69,14 @@ class Link:
     def open_replay(self, folder: str) -> None:
         """Play a recorded session (its received bytes, at their original pace)."""
         self.open(ReplaySource(folder))
+
+    def open_remote(self, address: str) -> None:
+        """Another PC's armband, relayed over TCP ('host:port'; ValueError when it is not one)."""
+        self.open(TcpSource(address))
+
+    @property
+    def is_remote(self) -> bool:
+        return isinstance(self._source, TcpSource)
 
     @property
     def replay(self) -> ReplaySource | None:

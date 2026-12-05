@@ -192,6 +192,15 @@ def main() -> int:
     spin(3.0)
     state("E2_ascii_mode")
 
+    # E3-E4. another PC's armband: an address nothing answers on, then one that is not an address
+    win.select_input("remote", "127.0.0.1:1")
+    spin(4.0)
+    state("E3_remote_error", shots=("default", "small"))
+    win.select_input("remote", "relay-pc")
+    spin(0.5)
+    state("E4_remote_bad_address")
+    win.notes["input"] = ""
+
     # F. puppet show, with scene files made here: two good, one damaged, the rest missing
     scene_dir = os.path.join(a.out, "scenes")
     os.makedirs(scene_dir, exist_ok=True)

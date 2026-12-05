@@ -24,7 +24,7 @@ EMG 암밴드(Sichiray EMG PRO, 8채널)의 손동작을 모델로 판정해 로
 
 | 칸 | 고르는 것 |
 |---|---|
-| 1 암밴드 | 입력: 암밴드 포트 · 녹화 세션 재생 · 데모 신호. **연결**을 누르면 시작합니다. |
+| 1 암밴드 | 입력: 암밴드 포트 · 원격 암밴드(다른 PC) · 녹화 세션 재생 · 데모 신호. **연결**을 누르면 시작합니다. |
 | 3 모델 | 판정에 쓸 모델 |
 | 5 로봇손 | 로봇: 끄기(화면 시뮬만) · 가상(uHandVirtualServer) · 실물. 방식: 따라 하기 · 인형극 |
 
@@ -55,9 +55,48 @@ EMG 암밴드(Sichiray EMG PRO, 8채널)의 손동작을 모델로 판정해 로
 .\.venv\Scripts\python.exe -m uhand_emg_live --demo --model 500그루
 .\.venv\Scripts\python.exe -m uhand_emg_live --replay <세션 폴더> --model 500그루
 .\.venv\Scripts\python.exe -m uhand_emg_live --port COM4 --model 조승준 --robot real --mode theater
+.\.venv\Scripts\python.exe -m uhand_emg_live --remote 127.0.0.1:7700 --model 조승준 --robot real
 ```
 
 설정(`config.toml`), 모델(`models/`), 공연 파일(`sequences/`)은 이 폴더(`projects/uhand-emg-live`)에서 읽습니다. 다른 위치를 쓰려면 환경변수 `UHAND_EMG_HOME`에 그 폴더를 지정합니다.
+
+## 원격 암밴드 (다른 PC의 밴드 받기)
+
+암밴드가 다른 PC에 꽂혀 있을 때 그 신호를 이 프로그램으로 받는 방법입니다.
+밴드가 있는 PC에서 중계 프로그램(`tools/emg_relay.py`)이 USB 수신기에서 받은 바이트를 그대로 TCP 포트 하나(기본 7700)로 내보내고, 받는 PC의 uHandEmgLive가 그 포트에 접속합니다.
+받은 바이트는 직접 꽂은 밴드와 같은 경로로 처리되므로 모델, 착용 보정, 로봇 쪽은 달라지지 않습니다.
+
+1. **밴드가 있는 PC**에서 중계를 켭니다. 수신기는 자동으로 찾고, `--port COM4`로 지정할 수도 있습니다.
+
+   ```powershell
+   .\.venv\Scripts\python.exe projects\uhand-emg-live\tools\emg_relay.py
+   ```
+
+   실제 밴드를 중계할 때는 이 파일 하나와 Python, pyserial만 있으면 됩니다. 저장소가 없는 PC에는 이 파일만 복사해도 됩니다.
+2. **두 PC를 잇습니다.** 포트 하나만 이으면 되고, 방법은 아래 표에서 고릅니다.
+3. **받는 PC**의 1번 칸 입력에서 **원격 암밴드…**를 고르고 **연결**을 누른 뒤 주소를 넣습니다. 기본 주소는 `config.toml`의 `[sensor] remote`입니다.
+
+| 잇는 방법 | 밴드가 있는 PC | 받는 PC | 받는 PC에 넣는 주소 |
+|---|---|---|---|
+| 같은 네트워크나 VPN(Tailscale 등) | `emg_relay.py --listen 0.0.0.0:7700` | 없음 | `<밴드 PC의 IP>:7700` |
+| SSH 터널 | `emg_relay.py` (SSH 서버가 켜져 있어야 함) | `ssh -N -L 7700:127.0.0.1:7700 <사용자>@<밴드 PC>` | `127.0.0.1:7700` |
+| Cloudflare Tunnel | `emg_relay.py`, 그리고 cloudflared로 `tcp://localhost:7700`을 호스트 이름에 연결 | `cloudflared access tcp --hostname <호스트 이름> --url 127.0.0.1:7700` | `127.0.0.1:7700` |
+
+알아 둘 점:
+
+- **보안:** 중계 프로그램은 보내기만 하고 받는 쪽이 보낸 것은 읽지 않습니다. 비밀번호와 암호화는 없습니다. 그래서 기본값은 그 PC 안에서만 접속되는 `127.0.0.1`이고, `--listen 0.0.0.0`은 믿을 수 있는 네트워크에서만 씁니다.
+- **끊겼을 때:** 0.5초 동안 수신이 없으면 "신호가 끊겼습니다"가 뜨고 로봇은 준비 자세로 돌아갑니다. 연결은 1초마다 스스로 다시 시도하므로 터널이 돌아오면 이어집니다.
+- **지연:** 샘플 시각은 밴드의 시계로 매기므로 네트워크가 들쭉날쭉해도 판정은 달라지지 않습니다. 로봇의 반응만 네트워크 지연만큼 늦어집니다.
+- **여러 곳에서 받기:** 중계 하나에 여러 PC가 동시에 접속할 수 있습니다. 밴드가 있는 PC도 `127.0.0.1:7700`으로 접속하면 같은 신호를 화면으로 볼 수 있습니다.
+- **밴드 없이 시험:** `emg_relay.py --demo`는 데모 신호를, `--replay <세션 폴더>`는 녹화를 중계합니다.
+
+같은 PC 안에서 지연을 흉내 내어 잰 값입니다. 실제 터널에서 잰 값은 아닙니다.
+
+| 네트워크 | 판정 횟수 | 판정이 가리키는 순간 | 그 밖에 |
+|---|---|---|---|
+| 지연 없음 | 초당 약 10회 | 약 0.04초 전 | |
+| 지연 80 ms + 흔들림 최대 150 ms | 초당 약 10회 | 약 0.2초 전 (최대 0.4초) | 샘플 간격은 99.9%가 2 ms 그대로 |
+| 위와 같고 2.5초 동안 완전히 끊김 | 끊긴 동안 0회 | | 끊긴 동안 로봇 정지. 이어지면 밀린 신호를 약 1초에 몰아서 처리한 뒤 정상 |
 
 ## 화면
 
@@ -194,7 +233,7 @@ src/uhand_emg_live/
   __main__.py        실행
   engine.py          전 단계를 잇는 파이프라인 (화면 없이도 동작)
   gestures.py        동작 이름·색
-  sensor/            암밴드 수신, health.py = 신호 이상 감지
+  sensor/            암밴드 수신, sources.py = 포트·원격 입력, health.py = 신호 이상 감지
   models/            모델 종류별 파일: cnn_studio.py, cnn_rotation.py(밴드 회전 보정), rf_features.py, svm_context.py
   decide/            확률 → 인식된 동작
   motion/            poses.py = 자세표와 섞기, kalman.py = 자세 예측
@@ -202,11 +241,12 @@ src/uhand_emg_live/
   ui/                화면: window.py, views.py(모델 뷰), hand3d.py(3D 손), theme.py(색·글꼴)
 tests/               테스트, fake_uhand.py = 가짜 로봇 서버
 tools/ui_check.py    화면에 넘치는 곳이 없는지 점검
+tools/emg_relay.py   밴드가 있는 PC에서 실행: 밴드의 바이트를 다른 PC로 중계 (원격 암밴드)
 ```
 
 ## 개발자 테스트
 
-이 프로젝트의 테스트는 pytest로 실행합니다(약 40초, 48개). 저장소 최상위에서 실행합니다.
+이 프로젝트의 테스트는 pytest로 실행합니다(약 50초, 52개). 저장소 최상위에서 실행합니다.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install pytest
@@ -216,10 +256,10 @@ tools/ui_check.py    화면에 넘치는 곳이 없는지 점검
 
 `tools/ui_check.py`는 창을 띄우지 않고 상태별·크기별로 글자가 잘리는 곳을 찾고, 캡처를 `tools/_shots/`에 저장합니다.
 
-## 확인한 것과 확인하지 못한 것 (2026-11-28)
+## 확인한 것과 확인하지 못한 것 (2026-12-05)
 
-- **확인:** 테스트 46개(Python 3.13), 녹화 세션 재생으로 전 과정, 가짜 로봇 서버로 전송·재접속과 인형극의 손동작·LED·부저 명령, 실행기에서의 설치와 실행(Windows).
-- **미확인:** 실제 암밴드 연결, 실물 로봇손, macOS에서의 실행.
+- **확인:** 테스트 52개(Python 3.13), 녹화 세션 재생으로 전 과정, 가짜 로봇 서버로 전송·재접속과 인형극의 손동작·LED·부저 명령, 실행기에서의 설치와 실행(Windows), 원격 암밴드는 같은 PC 안에서 중계 → 수신 → 판정과 끊긴 뒤 재연결.
+- **미확인:** 실제 암밴드 연결, 실물 로봇손, macOS에서의 실행, 원격 암밴드를 실제로 두 PC 사이에서(터널 포함) 쓰는 것과 실제 밴드를 중계하는 것.
 - **임시값:** 손목 동작 4개의 자세와 엄지의 굽힘 방향(2200 = 굽힘)은 실물을 보며 `config.toml`의 `[poses]`에서 맞춰야 합니다.
 
 ## 출처

@@ -3,6 +3,7 @@
 
 [sensor]
 port = "auto"            # "auto" = CH340 수신기를 찾아 연결, 또는 "COM4" 처럼 지정
+remote = "127.0.0.1:7700"        # "원격 암밴드" 입력의 기본 주소: 다른 PC의 tools/emg_relay.py (또는 그쪽으로 이은 터널의 이 PC 쪽 끝)
 
 [robot]
 virtual = "127.0.0.1:5000"       # uHandVirtualServer (같은 PC)

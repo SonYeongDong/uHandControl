@@ -29,7 +29,7 @@ MODELS_DIR = os.path.join(ROOT, "models")
 CONFIG_PATH = os.path.join(ROOT, "config.toml")
 
 DEFAULTS: dict = {
-    "sensor": {"port": "auto"},
+    "sensor": {"port": "auto", "remote": "127.0.0.1:7700"},
     "robot": {"virtual": "127.0.0.1:5000", "real": "192.168.61.1:5000", "step_ms": 250, "predict_ms": 250,
               "deadband": 10},
     "motion": {"accel": 12.0, "noise": 0.5, "sharpen": 2.0},
