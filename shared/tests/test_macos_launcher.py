@@ -32,6 +32,8 @@ class DesktopLauncherTests(unittest.TestCase):
         python = ROOT / ".venv/bin/python"
         self.assertEqual(launcher["install_python"](), str(python))
         self.assertIn("shared/uhand-desktop-audio", launcher["PACKAGES"])
+        self.assertIn("projects/uhand-emg-live", launcher["PACKAGES"])
+        self.assertEqual(launcher["APPS"]["uHandEmgLive"], "uhand_emg_live")
         with patch.object(host, "app_command", return_value=["named-host"]) as build:
             launcher["macos_command"](launcher["LAUNCHER_NAME"])
             self.assertEqual(build.call_args.args[2:4], (None, Path(sys.executable)))
@@ -64,9 +66,10 @@ class DesktopLauncherTests(unittest.TestCase):
             with patch.object(launcher["running_instances"].__globals__["os"], "getuid", create=True,
                               return_value=501), patch("subprocess.check_output", return_value=output):
                 return launcher["running_instances"]()
-        self.assertEqual(snapshot(records), {editor: {1, 2, 6}, server: {3}})
+        records.append(image(cache, "uHandEmgLive"))
+        self.assertEqual(snapshot(records), {editor: {1, 2, 6}, server: {3}, "uHandEmgLive": {7}})
         records[0] = None
-        self.assertEqual(snapshot(records), {editor: {2, 6}, server: {3}})
+        self.assertEqual(snapshot(records), {editor: {2, 6}, server: {3}, "uHandEmgLive": {7}})
 
     def test_vendored_host_supports_intel_and_apple_silicon(self):
         binary = (ROOT / "assets/macos/py2app/main-universal2").read_bytes()
@@ -111,7 +114,7 @@ class DesktopLauncherTests(unittest.TestCase):
                     self.assertEqual(runtime["module"], launcher["APPS"].get(name))
                     self.assertEqual(launcher["macos_command"](name), [exe])
             signs = [c for c in calls.call_args_list if c.args[0][0] == "/usr/bin/codesign"]
-            self.assertEqual(len(signs), 3)
+            self.assertEqual(len(signs), 1 + len(launcher["APPS"]))
 
     def test_bundle_entry_runs_module_and_can_start_a_python_child(self):
         with TemporaryDirectory() as tmp:
