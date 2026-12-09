@@ -154,7 +154,7 @@ def main() -> int:
     state("B_forest", shots=("default", "small"))
 
     # C. CNN with the longest name; calibration running: first the long rest text, then a gesture
-    win.select_model("시연용")
+    win.select_model("cnn+AdaBN")
     spin(2.0)
     eng.start_calibration()
     spin(1.0)
@@ -174,8 +174,8 @@ def main() -> int:
     spin(6.5)
     state("C5_svm_duels", shots=("default", "small"))
 
-    # D. numbers model, robot address that nothing answers on (long error text)
-    win.select_model("숫자0-5_전체")
+    # D. CNN model, robot address that nothing answers on (long error text)
+    win.select_model("cnn+AdaBN")
     eng.link.close()
     win.select_input("demo")
     eng.sender.set_endpoint(("127.0.0.1", 1))

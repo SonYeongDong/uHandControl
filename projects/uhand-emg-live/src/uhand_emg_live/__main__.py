@@ -3,8 +3,8 @@
     python -m uhand_emg_live                                 # pick input, model and robot on screen
     python -m uhand_emg_live --demo --model 500그루          # no devices: synthetic signal, on-screen robot only
     python -m uhand_emg_live --replay <session folder> --model random_forest
-    python -m uhand_emg_live --port COM4 --model 조승준 --robot real
-    python -m uhand_emg_live --port COM4 --model 조승준 --robot real --mode theater     # puppet show
+    python -m uhand_emg_live --port COM4 --model cnn+AdaBN --robot real
+    python -m uhand_emg_live --port COM4 --model cnn+AdaBN --robot real --mode theater     # puppet show
 """
 from __future__ import annotations
 

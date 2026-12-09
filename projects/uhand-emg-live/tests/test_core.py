@@ -181,7 +181,9 @@ def test_cnn_calibration_changes_the_placement():
 
 def test_rotation_model_finds_how_far_the_band_is_turned():
     from uhand_emg_live.models.cnn_rotation import RotatedCNN, matrix
-    spec = next(s for s in SPECS if "회전정렬" in s.title)
+    spec = next((s for s in SPECS if "회전정렬" in s.title), None)
+    if spec is None:
+        pytest.skip("no rotation-aligned model (*_회전정렬.npz) in models/")
     plain = [s for s in SPECS if s.kind == "CNN" and "회전정렬" not in s.title]
     assert plain and all(type(s.load()).__name__ == "StudioCNN" for s in plain[:1])   # listed once, by its own family
     assert np.allclose(matrix(1.0) @ np.arange(8.0), np.roll(np.arange(8.0), 1))    # a whole pod is a channel shift
