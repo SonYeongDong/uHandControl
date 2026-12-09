@@ -1,0 +1,36 @@
+{
+  "format": "uhand-motion-sequence",
+  "schema_version": 2,
+  "created_with": {
+    "application": "uHandMotionCreator",
+    "version": "1.0.1"
+  },
+  "units": {
+    "pulse": "us",
+    "running_time": "ms",
+    "frequency": "Hz"
+  },
+  "cards": [
+    {
+      "kind": "motion",
+      "name": "휴식_초기동작",
+      "pulses": [
+        1587,
+        1430,
+        2000,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    }
+  ],
+  "editor": {
+    "next_name_serials": {
+      "motion": 2,
+      "buzzer": 1,
+      "led": 1
+    }
+  },
+  "extensions": {}
+}

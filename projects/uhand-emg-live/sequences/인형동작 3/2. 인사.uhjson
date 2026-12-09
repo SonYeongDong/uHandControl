@@ -1,0 +1,725 @@
+{
+  "format": "uhand-motion-sequence",
+  "schema_version": 2,
+  "created_with": {
+    "application": "uHandMotionCreator",
+    "version": "1.0.1"
+  },
+  "units": {
+    "pulse": "us",
+    "running_time": "ms",
+    "frequency": "Hz"
+  },
+  "cards": [
+    {
+      "kind": "motion",
+      "name": "초기동작",
+      "pulses": [
+        1587,
+        1430,
+        2000,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1504,
+        1928,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1578,
+        1856,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1652,
+        1784,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1689,
+        1748,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1726,
+        1712,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1726,
+        1712,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1763,
+        1676,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1800,
+        1640,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1840,
+        1600,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1880,
+        1560,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1920,
+        1520,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1960,
+        1480,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        2000,
+        1440,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 다운",
+      "pulses": [
+        1587,
+        1930,
+        1510,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 다운",
+      "pulses": [
+        1587,
+        1860,
+        1580,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 다운",
+      "pulses": [
+        1587,
+        1790,
+        1650,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 다운",
+      "pulses": [
+        1587,
+        1720,
+        1720,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 다운",
+      "pulses": [
+        1587,
+        1650,
+        1790,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1720,
+        1720,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1790,
+        1650,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1860,
+        1580,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1930,
+        1510,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        2000,
+        1440,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1930,
+        1510,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1860,
+        1580,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1790,
+        1650,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1720,
+        1720,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1650,
+        1790,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1720,
+        1720,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1790,
+        1650,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1930,
+        1510,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        2000,
+        1440,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1930,
+        1510,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1860,
+        1580,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1790,
+        1650,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1720,
+        1720,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1650,
+        1790,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1720,
+        1720,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1790,
+        1650,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1930,
+        1510,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        2000,
+        1440,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1930,
+        1510,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1930,
+        1510,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1790,
+        1650,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1720,
+        1720,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1650,
+        1790,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1621,
+        1818,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1591,
+        1846,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1562,
+        1874,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1533,
+        1902,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1474,
+        1958,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1445,
+        1986,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "오른손 업",
+      "pulses": [
+        1587,
+        1430,
+        2000,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    }
+  ],
+  "editor": {
+    "next_name_serials": {
+      "motion": 125,
+      "buzzer": 1,
+      "led": 1
+    }
+  },
+  "extensions": {}
+}

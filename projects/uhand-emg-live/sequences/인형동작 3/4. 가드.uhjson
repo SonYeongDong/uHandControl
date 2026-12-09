@@ -1,0 +1,348 @@
+{
+  "format": "uhand-motion-sequence",
+  "schema_version": 2,
+  "created_with": {
+    "application": "uHandMotionCreator",
+    "version": "1.0.1"
+  },
+  "units": {
+    "pulse": "us",
+    "running_time": "ms",
+    "frequency": "Hz"
+  },
+  "cards": [
+    {
+      "kind": "motion",
+      "name": "초기동작",
+      "pulses": [
+        1587,
+        1430,
+        2000,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "만세",
+      "pulses": [
+        1587,
+        1487,
+        1944,
+        1487,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "만세",
+      "pulses": [
+        1587,
+        1544,
+        1888,
+        1544,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "만세",
+      "pulses": [
+        1587,
+        1601,
+        1832,
+        1601,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "만세",
+      "pulses": [
+        1587,
+        1715,
+        1720,
+        1715,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "만세",
+      "pulses": [
+        1587,
+        1772,
+        1664,
+        1772,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "만세",
+      "pulses": [
+        1587,
+        1829,
+        1608,
+        1829,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "만세",
+      "pulses": [
+        1587,
+        1886,
+        1552,
+        1886,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "만세",
+      "pulses": [
+        1587,
+        1943,
+        1496,
+        1943,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "만세",
+      "pulses": [
+        1587,
+        2000,
+        1440,
+        2000,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "만세",
+      "pulses": [
+        1587,
+        2000,
+        1440,
+        2000,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "만세",
+      "pulses": [
+        1587,
+        2000,
+        1440,
+        2000,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "만세",
+      "pulses": [
+        1587,
+        2000,
+        1440,
+        2000,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "만세",
+      "pulses": [
+        1587,
+        2000,
+        1440,
+        2000,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "만세",
+      "pulses": [
+        1587,
+        2000,
+        1440,
+        2000,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "만세",
+      "pulses": [
+        1587,
+        2000,
+        1440,
+        2000,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "만세",
+      "pulses": [
+        1587,
+        1886,
+        1552,
+        1886,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "만세",
+      "pulses": [
+        1587,
+        1829,
+        1608,
+        1829,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "만세",
+      "pulses": [
+        1587,
+        1772,
+        1664,
+        1772,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "만세",
+      "pulses": [
+        1587,
+        1715,
+        1720,
+        1715,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "만세",
+      "pulses": [
+        1587,
+        1658,
+        1776,
+        1658,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "만세",
+      "pulses": [
+        1587,
+        1601,
+        1832,
+        1601,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "만세",
+      "pulses": [
+        1587,
+        1544,
+        1888,
+        1544,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "만세",
+      "pulses": [
+        1587,
+        1544,
+        1888,
+        1544,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "만세",
+      "pulses": [
+        1587,
+        1430,
+        2000,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    }
+  ],
+  "editor": {
+    "next_name_serials": {
+      "motion": 55,
+      "buzzer": 1,
+      "led": 1
+    }
+  },
+  "extensions": {}
+}

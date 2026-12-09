@@ -1,0 +1,283 @@
+{
+  "format": "uhand-motion-sequence",
+  "schema_version": 2,
+  "created_with": {
+    "application": "uHandMotionCreator",
+    "version": "1.0.1"
+  },
+  "units": {
+    "pulse": "us",
+    "running_time": "ms",
+    "frequency": "Hz"
+  },
+  "cards": [
+    {
+      "kind": "motion",
+      "name": "초기동작",
+      "pulses": [
+        1587,
+        1430,
+        2000,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "싸움",
+      "pulses": [
+        1587,
+        1620,
+        1813,
+        1587,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "싸움",
+      "pulses": [
+        1587,
+        1810,
+        1627,
+        1743,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "싸움",
+      "pulses": [
+        1587,
+        2000,
+        1440,
+        1900,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "싸움",
+      "pulses": [
+        1587,
+        1715,
+        1490,
+        1900,
+        1490,
+        1750
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "싸움",
+      "pulses": [
+        800,
+        1430,
+        1540,
+        1900,
+        1490,
+        2000
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "싸움",
+      "pulses": [
+        1062,
+        1620,
+        1507,
+        1900,
+        1490,
+        1767
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "싸움",
+      "pulses": [
+        1325,
+        1810,
+        1473,
+        1900,
+        1490,
+        1533
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "싸움",
+      "pulses": [
+        1587,
+        2000,
+        1440,
+        1900,
+        1490,
+        1300
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "싸움",
+      "pulses": [
+        1194,
+        1715,
+        1490,
+        1900,
+        1490,
+        1650
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "싸움",
+      "pulses": [
+        800,
+        1430,
+        1540,
+        1900,
+        1490,
+        2000
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "싸움",
+      "pulses": [
+        1062,
+        1620,
+        1507,
+        1900,
+        1490,
+        1767
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "싸움",
+      "pulses": [
+        1325,
+        1810,
+        1473,
+        1900,
+        1490,
+        1533
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "싸움",
+      "pulses": [
+        1587,
+        2000,
+        1440,
+        1900,
+        1490,
+        1300
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "싸움",
+      "pulses": [
+        1194,
+        1715,
+        1490,
+        1900,
+        1490,
+        1650
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "싸움",
+      "pulses": [
+        800,
+        1430,
+        1540,
+        1900,
+        1490,
+        2000
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "싸움",
+      "pulses": [
+        1062,
+        1620,
+        1507,
+        1900,
+        1490,
+        1767
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "싸움",
+      "pulses": [
+        1325,
+        1810,
+        1473,
+        1900,
+        1490,
+        1473
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "싸움",
+      "pulses": [
+        1400,
+        1600,
+        1600,
+        1650,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "초기동작",
+      "pulses": [
+        1587,
+        1430,
+        2000,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    }
+  ],
+  "editor": {
+    "next_name_serials": {
+      "motion": 156,
+      "buzzer": 2,
+      "led": 1
+    }
+  },
+  "extensions": {}
+}

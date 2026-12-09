@@ -1,0 +1,218 @@
+{
+  "format": "uhand-motion-sequence",
+  "schema_version": 2,
+  "created_with": {
+    "application": "uHandMotionCreator",
+    "version": "1.0.1"
+  },
+  "units": {
+    "pulse": "us",
+    "running_time": "ms",
+    "frequency": "Hz"
+  },
+  "cards": [
+    {
+      "kind": "motion",
+      "name": "초기동작",
+      "pulses": [
+        1587,
+        1430,
+        2000,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "점프",
+      "pulses": [
+        1600,
+        1430,
+        1888,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "점프",
+      "pulses": [
+        1587,
+        1430,
+        1776,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "점프",
+      "pulses": [
+        1587,
+        1430,
+        1664,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "점프",
+      "pulses": [
+        1587,
+        1430,
+        1440,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "점프",
+      "pulses": [
+        1587,
+        1715,
+        1800,
+        1715,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "점프",
+      "pulses": [
+        1325,
+        2000,
+        2000,
+        2000,
+        1660,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "점프",
+      "pulses": [
+        1062,
+        2000,
+        2000,
+        2000,
+        1830,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "점프",
+      "pulses": [
+        800,
+        2000,
+        2000,
+        2000,
+        2000,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "점프",
+      "pulses": [
+        931,
+        1905,
+        2000,
+        1905,
+        1915,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "점프",
+      "pulses": [
+        1062,
+        1810,
+        2000,
+        1810,
+        1830,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "점프",
+      "pulses": [
+        1194,
+        1715,
+        2000,
+        1715,
+        1745,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "점프",
+      "pulses": [
+        1325,
+        1620,
+        2000,
+        1620,
+        1660,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "점프",
+      "pulses": [
+        1456,
+        1525,
+        2000,
+        1525,
+        1575,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "점프",
+      "pulses": [
+        1587,
+        1430,
+        2000,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    }
+  ],
+  "editor": {
+    "next_name_serials": {
+      "motion": 91,
+      "buzzer": 1,
+      "led": 1
+    }
+  },
+  "extensions": {}
+}

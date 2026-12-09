@@ -1,0 +1,231 @@
+{
+  "format": "uhand-motion-sequence",
+  "schema_version": 2,
+  "created_with": {
+    "application": "uHandMotionCreator",
+    "version": "1.0.1"
+  },
+  "units": {
+    "pulse": "us",
+    "running_time": "ms",
+    "frequency": "Hz"
+  },
+  "cards": [
+    {
+      "kind": "motion",
+      "name": "초기동작",
+      "pulses": [
+        1587,
+        1430,
+        2000,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "행진",
+      "pulses": [
+        1390,
+        1430,
+        1860,
+        1572,
+        1490,
+        1600
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "행진",
+      "pulses": [
+        1194,
+        1430,
+        1720,
+        1715,
+        1490,
+        1700
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "행진",
+      "pulses": [
+        997,
+        1430,
+        1580,
+        1858,
+        1490,
+        1800
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "행진",
+      "pulses": [
+        800,
+        1430,
+        1580,
+        2000,
+        1490,
+        1900
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "행진",
+      "pulses": [
+        997,
+        1430,
+        1580,
+        1858,
+        1490,
+        1700
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "행진",
+      "pulses": [
+        1194,
+        1430,
+        1440,
+        1715,
+        1490,
+        1700
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "행진",
+      "pulses": [
+        1390,
+        1430,
+        1440,
+        1572,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "행진",
+      "pulses": [
+        1587,
+        1572,
+        1440,
+        1430,
+        1618,
+        1400
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "행진",
+      "pulses": [
+        1587,
+        1715,
+        1440,
+        1430,
+        1745,
+        1300
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "행진",
+      "pulses": [
+        1587,
+        1858,
+        1440,
+        1430,
+        1872,
+        1200
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "행진",
+      "pulses": [
+        1587,
+        2000,
+        1440,
+        1430,
+        2000,
+        1100
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "행진",
+      "pulses": [
+        1587,
+        1858,
+        1440,
+        1430,
+        1872,
+        1200
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "행진",
+      "pulses": [
+        1587,
+        1715,
+        1440,
+        1430,
+        1745,
+        1300
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "행진",
+      "pulses": [
+        1587,
+        1572,
+        1440,
+        1430,
+        1618,
+        1400
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "행진",
+      "pulses": [
+        1580,
+        1430,
+        1440,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    }
+  ],
+  "editor": {
+    "next_name_serials": {
+      "motion": 167,
+      "buzzer": 2,
+      "led": 1
+    }
+  },
+  "extensions": {}
+}

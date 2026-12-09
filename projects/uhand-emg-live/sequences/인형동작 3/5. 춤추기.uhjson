@@ -1,0 +1,283 @@
+{
+  "format": "uhand-motion-sequence",
+  "schema_version": 2,
+  "created_with": {
+    "application": "uHandMotionCreator",
+    "version": "1.0.1"
+  },
+  "units": {
+    "pulse": "us",
+    "running_time": "ms",
+    "frequency": "Hz"
+  },
+  "cards": [
+    {
+      "kind": "motion",
+      "name": "초기동작",
+      "pulses": [
+        1587,
+        1430,
+        2000,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "춤추기",
+      "pulses": [
+        1358,
+        1620,
+        1813,
+        1430,
+        1490,
+        1667
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "춤추기",
+      "pulses": [
+        1129,
+        1810,
+        1627,
+        1430,
+        1490,
+        1833
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "춤추기",
+      "pulses": [
+        900,
+        2000,
+        1440,
+        1430,
+        1490,
+        2000
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "춤추기",
+      "pulses": [
+        1129,
+        1810,
+        1440,
+        1620,
+        1660,
+        1667
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "춤추기",
+      "pulses": [
+        1358,
+        1620,
+        1440,
+        1810,
+        1830,
+        1333
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "춤추기",
+      "pulses": [
+        1587,
+        1430,
+        1440,
+        2000,
+        2000,
+        1000
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "춤추기",
+      "pulses": [
+        1358,
+        1620,
+        1440,
+        1810,
+        1830,
+        1333
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "춤추기",
+      "pulses": [
+        1129,
+        1810,
+        1440,
+        1620,
+        1660,
+        1667
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "춤추기",
+      "pulses": [
+        900,
+        2000,
+        1440,
+        1430,
+        1490,
+        2000
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "춤추기",
+      "pulses": [
+        1129,
+        1810,
+        1400,
+        1430,
+        1490,
+        1833
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "춤추기",
+      "pulses": [
+        1358,
+        1620,
+        1400,
+        1430,
+        1490,
+        1667
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "춤추기",
+      "pulses": [
+        1587,
+        1430,
+        1440,
+        2000,
+        2000,
+        1000
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "춤추기",
+      "pulses": [
+        1587,
+        1544,
+        1440,
+        2000,
+        1898,
+        1100
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "춤추기",
+      "pulses": [
+        1587,
+        1658,
+        1440,
+        2000,
+        1796,
+        1200
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "춤추기",
+      "pulses": [
+        1587,
+        1772,
+        1440,
+        2000,
+        1694,
+        1300
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "춤추기",
+      "pulses": [
+        1587,
+        2000,
+        1440,
+        2000,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "춤추기",
+      "pulses": [
+        1587,
+        1810,
+        1627,
+        1810,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "춤추기",
+      "pulses": [
+        1587,
+        1620,
+        1813,
+        1620,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    },
+    {
+      "kind": "motion",
+      "name": "춤추기",
+      "pulses": [
+        1587,
+        1430,
+        2000,
+        1430,
+        1490,
+        1500
+      ],
+      "running_time": 100
+    }
+  ],
+  "editor": {
+    "next_name_serials": {
+      "motion": 151,
+      "buzzer": 2,
+      "led": 1
+    }
+  },
+  "extensions": {}
+}
